@@ -314,18 +314,28 @@ footer {
 
 <!-- JavaScript -->
 <script>
+const form = document.getElementById("contactForm");
+    
+form.addEventListener("submit", async function (event) {
+ event.preventDefault();
+    const name = document.getElementById("name").value;
 
-document.getElementById("contactForm").addEventListener("submit",
-function(event) {
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { "Accept": "application/json" }
+        });
 
-    event.preventDefault();
-
-    let name = document.getElementById("name").value;
-
-    alert("Thank you " + name + "! Your message has been received.");
-
-    document.getElementById("contactForm").reset();
-
+        if (response.ok) {
+            alert("Thank you " + name + "! Your message has been received.");
+            form.reset();
+        }   else {
+            alert("Sorry, your message was not sent. Please try again.");
+        }
+    } catch (error) {
+      alert("Network error. Please check your connection.");
+    }
 });
 
 </script>
